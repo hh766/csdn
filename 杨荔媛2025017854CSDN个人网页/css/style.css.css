@@ -1,0 +1,236 @@
+/* ========== 全局样式重置 ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "微软雅黑", "宋体", sans-serif;
+}
+body {
+  background-color: #F5F7FA; /* CSDN浅灰背景色 */
+  color: #333;
+}
+a {
+  text-decoration: none;
+}
+ul, li {
+  list-style: none;
+}
+pre {
+  background-color: #f6f8fa;
+  padding: 15px;
+  border-radius: 4px;
+  border: 1px solid #eee;
+  margin: 10px 0;
+  font-size: 12px;
+  color: #333;
+  overflow-x: auto; /* 代码超出时横向滚动 */
+}
+code {
+  background-color: #f6f8fa;
+  padding: 2px 4px;
+  border-radius: 2px;
+  font-size: 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 14px;
+}
+th {
+  background-color: #f6f8fa;
+  font-weight: bold;
+}
+
+/* ========== 顶部导航栏样式 ========== */
+.nav {
+  background-color: #1E88E5; /* CSDN主蓝色 */
+  color: #fff;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.nav .logo {
+  width: 80px;
+  height: auto;
+}
+.nav .nav-menu {
+  font-size: 14px;
+  color: #fff;
+}
+.nav .back-home {
+  color: #fff;
+  font-size: 14px;
+  padding: 4px 8px;
+  border: 1px solid #fff;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.nav .back-home:hover {
+  background-color: #fff;
+  color: #1E88E5;
+}
+
+/* ========== 主页核心布局 ========== */
+.main {
+  width: 1200px;
+  margin: 20px auto;
+  display: flex;
+  gap: 20px;
+}
+
+/* 左侧个人信息区 */
+.left-side {
+  width: 300px;
+  background-color: #fff;
+  border-radius: 4px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.left-side .avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%; /* 圆形头像 */
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+.left-side h3 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 8px;
+}
+.left-side p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+.left-side .achievement {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+/* 右侧文章列表区 */
+.right-side {
+  flex: 1;
+  background-color: #fff;
+  border-radius: 4px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.right-side h4 {
+  font-size: 16px;
+  color: #F56C6C; /* CSDN橙红色 */
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+.article-list li {
+  padding: 10px 0;
+  border-bottom: 1px dashed #eee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.article-list li a {
+  color: #1E88E5;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+.article-list li a:hover {
+  color: #F56C6C;
+}
+/* 原创标签样式 */
+.original-tag {
+  display: inline-block;
+  background-color: #F56C6C;
+  color: #fff;
+  font-size: 12px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  margin-right: 8px;
+}
+/* 博文更新时间样式 */
+.update-time {
+  font-size: 12px;
+  color: #999;
+  margin-left: 10px;
+}
+
+/* ========== 文章详情页样式 ========== */
+.article-detail {
+  width: 1200px;
+  margin: 20px auto;
+  background-color: #fff;
+  border-radius: 4px;
+  padding: 30px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.article-detail h1 {
+  font-size: 22px;
+  color: #333;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+.article-info {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 20px;
+}
+.article-content {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.8;
+}
+.article-content h3 {
+  font-size: 16px;
+  color: #333;
+  margin: 20px 0 10px;
+}
+.article-content h4 {
+  font-size: 15px;
+  color: #333;
+  margin: 15px 0 8px;
+}
+.article-content p {
+  margin-bottom: 10px;
+}
+
+/* ========== 底部版权区样式 ========== */
+.footer {
+  width: 100%;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 12px;
+  color: #999;
+  background-color: #F5F7FA;
+  margin-top: 30px;
+  border-top: 1px solid #eee;
+}
+
+/* ========== 响应式适配（适配小屏幕） ========== */
+@media (max-width: 1200px) {
+  .main, .article-detail {
+    width: 90%;
+  }
+  .left-side {
+    width: 250px;
+  }
+}
+@media (max-width: 768px) {
+  .main {
+    flex-direction: column;
+  }
+  .left-side {
+    width: 100%;
+  }
+}

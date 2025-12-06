@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript的三种引入方式</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="nav">
+        <img src="../images/csdn_logo.png" alt="CSDN logo" class="logo">
+        <div class="nav-menu">博客 | 学习 | 社区 | 下载</div>
+        <a href="../index.html" class="back-home">返回个人主页</a>
+    </div>
+
+    <div class="article-detail">
+        <h1>JavaScript的三种引入方式</h1>
+        <p class="article-info">发布时间：2018.12.07 | 作者：杨荔媛</p>
+        <div class="article-content">
+            <h3>一、行内引入（内嵌式）</h3>
+            <p>直接在HTML标签的事件属性中写JS代码，适用于简单交互。</p>
+            <pre>
+&lt;button onclick="alert('行内JS触发！')"&gt;点击弹窗&lt;/button&gt;
+&lt;div onmouseover="this.style.color='red'"&gt;鼠标移上来变红&lt;/div&gt;
+            </pre>
+            <p><strong>优点</strong>：写法简单，无需额外文件；<strong>缺点</strong>：代码与HTML耦合，不利于维护。</p>
+
+            <h3>二、内部引入（嵌入式）</h3>
+            <p>在HTML文件的 <code>&lt;script&gt;</code> 标签内写JS代码，适用于中小型项目。</p>
+            <pre>
+&lt;script&gt;
+// 内部JS代码
+function sayHi() {
+  console.log('内部引入的JS执行了！');
+}
+sayHi();
+&lt;/script&gt;
+            </pre>
+            <p>建议：<code>&lt;script&gt;</code> 放在 <code>&lt;/body&gt;</code> 末尾，确保DOM加载完成后执行。</p>
+
+            <h3>三、外部引入（链接式）</h3>
+            <p>新建 .js 文件编写代码，通过 <code>&lt;script src="路径"&gt;&lt;/script&gt;</code> 引入，适用于大型项目。</p>
+            <p>步骤1：新建 test.js 文件，写入代码：</p>
+            <pre>
+// test.js 内容
+function externalJS() {
+  alert('外部JS文件引入成功！');
+}
+            </pre>
+            <p>步骤2：在HTML中引入：</p>
+            <pre>
+&lt;script src="js/test.js"&gt;&lt;/script&gt;
+&lt;button onclick="externalJS()"&gt;调用外部JS&lt;/button&gt;
+            </pre>
+            <p><strong>优点</strong>：代码与HTML分离，便于维护复用；<strong>缺点</strong>：多文件引入可能影响加载速度。</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>©2025 CSDN 个人主页复刻 - 杨荔媛</p>
+    </div>
+</body>
+</html>

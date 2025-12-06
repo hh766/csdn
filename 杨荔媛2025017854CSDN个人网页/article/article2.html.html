@@ -1,0 +1,70 @@
+ <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue.js基础v-on实例</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="nav">
+        <img src="../images/csdn_logo.png" alt="CSDN logo" class="logo">
+        <div class="nav-menu">博客 | 学习 | 社区 | 下载</div>
+        <a href="../index.html" class="back-home">返回个人主页</a>
+    </div>
+
+    <div class="article-detail">
+        <h1>Vue.js基础v-on实例</h1>
+        <p class="article-info">发布时间：2019.06.13 | 作者：杨荔媛</p>
+        <div class="article-content">
+            <h3>一、v-on 指令作用</h3>
+            <p>v-on 用于给DOM元素绑定事件，缩写为 <code>@</code>，支持点击、鼠标移动、键盘事件等所有原生DOM事件。</p>
+
+            <h3>二、核心使用示例</h3>
+            <h4>1. 绑定点击事件（基础版）</h4>
+            <pre>
+&lt;div id="app"&gt;
+  &lt;p&gt;点击次数：{{ count }}&lt;/p&gt;
+  &lt;button v-on:click="count++"&gt;点击+1&lt;/button&gt;
+  &lt;!-- 缩写写法 --&gt;
+  &lt;button @click="count--"&gt;点击-1&lt;/button&gt;
+&lt;/div&gt;
+&lt;script&gt;
+new Vue({
+  el: '#app',
+  data: {
+    count: 0
+  }
+})
+&lt;/script&gt;
+            </pre>
+
+            <h4>2. 绑定事件并调用方法</h4>
+            <pre>
+&lt;div id="app"&gt;
+  &lt;button @click="sayHello"&gt;点击打招呼&lt;/button&gt;
+&lt;/div&gt;
+&lt;script&gt;
+new Vue({
+  el: '#app',
+  methods: {
+    sayHello() {
+      alert('Hello Vue.js v-on!');
+    }
+  }
+})
+&lt;/script&gt;
+            </pre>
+
+            <h3>三、关键说明</h3>
+            <p>1. 事件处理函数需定义在 Vue 实例的 <code>methods</code> 选项中；</p>
+            <p>2. 函数内通过 <code>this</code> 可访问 data 中的数据；</p>
+            <p>3. v-on 支持传参，如 <code>@click="handleAdd(5)"</code>。</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>©2025 CSDN 个人主页复刻 - 杨荔媛</p>
+    </div>
+</body>
+</html>

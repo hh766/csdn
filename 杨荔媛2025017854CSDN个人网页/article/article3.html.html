@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue.js v-on指令的事件修饰符</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="nav">
+        <img src="../images/csdn_logo.png" alt="CSDN logo" class="logo">
+        <div class="nav-menu">博客 | 学习 | 社区 | 下载</div>
+        <a href="../index.html" class="back-home">返回个人主页</a>
+    </div>
+
+    <div class="article-detail">
+        <h1>Vue.js v-on指令的事件修饰符</h1>
+        <p class="article-info">发布时间：2019.06.13 | 作者：杨荔媛</p>
+        <div class="article-content">
+            <h3>一、事件修饰符的作用</h3>
+            <p>v-on 提供了事件修饰符，用于简化事件处理中的常用操作（如阻止冒泡、阻止默认行为），无需在方法内写冗余代码。</p>
+
+            <h3>二、常用事件修饰符及示例</h3>
+            <table border="1" cellpadding="8" cellspacing="0">
+                <tr>
+                    <<th>修饰符</</th>
+                    <<th>作用</</th>
+                    <<th>示例</</th>
+                </tr>
+                <tr>
+                    <td>.stop</td>
+                    <td>阻止事件冒泡</td>
+                    <td>@click.stop="handleClick"</td>
+                </tr>
+                <tr>
+                    <td>.prevent</td>
+                    <td>阻止默认行为（如表单提交、a标签跳转）</td>
+                    <td>@submit.prevent="handleSubmit"</td>
+                </tr>
+                <tr>
+                    <td>.once</td>
+                    <td>事件仅触发一次</td>
+                    <td>@click.once="handleOnce"</td>
+                </tr>
+                <tr>
+                    <td>.enter</td>
+                    <td>仅在按下回车键时触发（键盘事件专属）</td>
+                    <td>@keyup.enter="handleEnter"</td>
+                </tr>
+            </table>
+
+            <h3>三、实战示例（阻止冒泡+默认行为）</h3>
+            <pre>
+&lt;div id="app"&gt;
+  &lt;!-- 阻止a标签默认跳转行为 --&gt;
+  &lt;a href="https://csdn.net" @click.prevent="handleLink"&gt;点击不跳转&lt;/a&gt;
+
+  &lt;!-- 阻止事件冒泡 --&gt;
+  &lt;div @click="parentClick" style="padding:20px; border:1px solid #ccc;"&gt;
+    父元素
+    &lt;button @click.stop="childClick"&gt;子按钮（点击不触发父事件）&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+new Vue({
+  el: '#app',
+  methods: {
+    handleLink() {
+      alert('点击了链接但未跳转');
+    },
+    parentClick() {
+      alert('父元素被点击');
+    },
+    childClick() {
+      alert('子按钮被点击');
+    }
+  }
+})
+&lt;/script&gt;
+            </pre>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>©2025 CSDN 个人主页复刻 - 杨荔媛</p>
+    </div>
+</body>
+</html>
